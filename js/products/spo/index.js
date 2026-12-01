@@ -71,7 +71,7 @@ export function initSPO() {
         elements: {
             generateBtn: document.getElementById('generateBtnSpo'),
             templateTypeSelect: document.getElementById('templateTypeSpo'),
-            loading: document.getElementById('loading'),
+            loading: document.getElementById('loadingSpo'),
 
             rowsCountInput: document.getElementById('rowsCountSpo'),
             orgNameInput: document.getElementById('spoOrgName'),

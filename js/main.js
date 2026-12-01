@@ -4,6 +4,15 @@ import { initSPO } from './products/spo/index.js';
 import { initContingent } from './products/contingent/index.js';
 import { pageTitles, pageSubtitles } from './config/config.js';
 
+const initializedProducts = new Set();
+
+const productInitializers = {
+    dou: initDOU,
+    school: initSchool,
+    spo: initSPO,
+    contingent: initContingent
+};
+
 function switchForm(formId) {
     const navLinks = document.querySelectorAll('.nav-link');
     const formContainers = document.querySelectorAll('.form-container');
@@ -37,19 +46,14 @@ function switchForm(formId) {
 }
 
 function initCurrentProduct(productType) {
-    switch(productType) {
-        case 'dou':
-            initDOU();
-            break;
-        case 'school':
-            initSchool();
-            break;
-        case 'spo':
-            initSPO();
-            break;
-        case 'contingent':
-            initContingent();
-            break;
+    if (initializedProducts.has(productType)) {
+        return;
+    }
+
+    const initializer = productInitializers[productType];
+    if (initializer) {
+        initializer();
+        initializedProducts.add(productType);
     }
 }
 
